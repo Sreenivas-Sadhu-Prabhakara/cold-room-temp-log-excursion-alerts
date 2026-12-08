@@ -1,0 +1,23 @@
+name: cold_room_log
+description: "Cold-room and reefer temperature log with excursion alerts and a tamper-evident audit log. Offline, on-device."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.7             # SHA-256 for the hash-chained audit log
+  shared_preferences: ^2.5.6 # keep the log on the device
+  share_plus: ^13.3.1        # hand reports / CSVs to the user's own apps
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+

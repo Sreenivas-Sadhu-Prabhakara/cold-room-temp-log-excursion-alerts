@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Cold-room temperature log &amp; excursion alerts app · tamper-evident audit log · Open MSME</title>
+<meta name="description" content="Free offline app for small cold stores and reefer-van operators: log chamber temperatures by hand or from a data logger's CSV, see excursions as they happen, record corrective actions, and share a hash-chained audit log that shows if the record was changed. Data stays on the device.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Cold-room temperature log &amp; excursion alerts">
+<meta property="og:description" content="Every chamber charted, every excursion flagged with its corrective action, and an audit log whose SHA-256 seal shows if anyone back-filled or edited it. No account, no cloud.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">Cold-room temp log</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Agriculture · India + Philippines</div>
+      <h1>Cold-room temperature log &amp; excursion alerts</h1>
+      <p class="lede">Buyers and food-safety auditors ask small cold stores and reefer operators to prove the cold chain held. A paper sheet on the door gets lost, skipped, or filled in at the end of the week. This app keeps the log on the phone, says the moment a chamber is out of range or a reading is overdue, and seals the record so a changed or back-filled entry shows.</p>
+      <div class="who">
+        <span class="pill">Micro cold stores, pack-houses, reefer vans</span>
+        <span class="pill reg">FSSAI Schedule 4 hygiene records</span>
+        <span class="pill reg">FDA-PH · RA 10611</span>
+        <span class="pill reg">HACCP monitoring &amp; corrective action</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p><strong>Keeps a list of chambers</strong> &mdash; cold rooms, freezers, reefer vans &mdash; each with its own temperature band, how often a reading is due (every 4 hours by hand, every 15 minutes from a data logger) and how long it may be out of range before it counts as an excursion (a door opening, a defrost).</p>
+        <p><strong>Logs readings by hand</strong> with the time, who read it and a note, and <strong>imports a data logger's CSV</strong>: paste the export from the logger's own app (Bluetooth or USB) and it finds the date, time and temperature on each row, in &deg;C or &deg;F, day-first or month-first dates.</p>
+        <p><strong>Alerts as you log</strong>: &ldquo;6.5 &deg;C is 2.5 &deg;C above the limit of 4.0 &deg;C&rdquo; shows before you save, and saving an out-of-range reading asks what was done about it. The home screen shows every chamber as OK, OUT OF RANGE or READING OVERDUE, re-checked every minute.</p>
+        <p><strong>Charts each chamber</strong> over 24 hours, 7 or 30 days with the allowed band shaded and out-of-range readings in red, and gives the lowest, highest and mean temperature and the share of logged time in range.</p>
+        <p><strong>Shows what an auditor would flag</strong>: excursions, gaps in the record, hand readings typed in long after they were taken, and excursions without a corrective action.</p>
+        <p><strong>Keeps a tamper-evident audit log.</strong> Every reading, void, corrective action and limit change is written to a log where each entry's SHA-256 hash covers the one before. The last hash is the <em>seal</em>: send it to your buyer at the end of the day, and any later copy of the log that does not pass through it has been changed.</p>
+
+        <h2>How it judges a chamber</h2>
+        <ul>
+          <li>A run of out-of-range readings is one excursion. It is <strong>proven</strong> to have lasted from its first to its last out-of-range reading, and <strong>at worst</strong> from the last good reading before it to the first good reading after it.</li>
+          <li>Proven longer than the tolerance: <strong>EXCURSION</strong>. Only at worst longer: a <strong>possible excursion</strong> &mdash; the readings are too far apart to show it was brief &mdash; until you record what was done. Within the tolerance even at worst: brief, listed but not flagged.</li>
+          <li>Readings further apart than one and a half intervals are a <strong>gap</strong>: the record cannot show control over that time.</li>
+          <li>A hand reading typed in more than an hour (you set it) after it was taken is a <strong>late entry</strong>.</li>
+          <li>A wrong reading is never deleted: it is <strong>voided</strong> with a reason and stays in the report, struck out. Each reading keeps the limits it was logged with, so changing a chamber's band never re-judges the past.</li>
+          <li>Temperatures are held in hundredths of a degree: 4.00 against a limit of 4.00 is in range, never &ldquo;slightly over&rdquo;.</li>
+        </ul>
+
+        <h2>Worked example</h2>
+        <p>The figures are made up for the example. <strong>Cold room 1</strong>, 0 to 4 &deg;C, a data logger every 15 minutes, 30 minutes' tolerance, night of 7 December:</p>
+        <ul>
+          <li>3.0 &deg;C all night, except <strong>5.2 &deg;C at 01:15</strong> (a door left open), back to 3.0 at 01:30. At worst 30 minutes out: <strong>brief</strong>.</li>
+          <li>The compressor trips: <strong>4.8 &deg;C at 03:00</strong>, peaking at <strong>8.2 &deg;C at 03:30</strong>, still 4.2 at 04:45, back to 3.8 at 05:00. Proven 1 h 45 min out, at worst 2 h 15 min: <strong>EXCURSION</strong>.</li>
+          <li>25 readings, 9 out of range; mean 4.01 &deg;C; logged time in range <strong>64.0 %</strong>.</li>
+        </ul>
+        <p>Part of the report the app shares for that night:</p>
+<pre><code>RESULT: EXCURSION
+  - BREACH: Excursion 2026-12-07 03:00: high, peak 8.2 °C,
+    8 readings over 1 h 45 min, back in range 2026-12-07 05:00
+    (at worst 2 h 15 min)
+------------------------------------------------------------
+EXCURSIONS (2)
+BRIEF, WITHIN TOLERANCE: 2026-12-07 01:15: high, peak 5.2 °C,
+  one reading, back in range 2026-12-07 01:30 (at worst 30 min)
+EXCURSION: 2026-12-07 03:00: high, peak 8.2 °C, ...
+  Corrective action 2026-12-07 06:20 by Ravi: Compressor reset;
+  product core temp checked 3.6 °C, released
+------------------------------------------------------------
+AUDIT SEAL
+Audit log: 33 entries, hash chain intact
+Every stored reading matches its log entry.
+Seal (SHA-256 of entry 33):
+10c60b54ca47faa74c370df7bb482500535b1ecf1c3adbb44e4cbf0e6939655c</code></pre>
+        <p><strong>Reefer KA-01</strong>, 0 to 5 &deg;C, read by hand every 4 hours: 4.0 at 06:00, <strong>6.5 at 10:00</strong>, 4.5 at 14:00 &mdash; but typed in at 18:30 &mdash; then nothing until 23:00. Result <strong>CHECK</strong>: a possible excursion at 10:00 (at worst 8 hours), a 9-hour gap, and a late entry.</p>
+
+        <h2>Checking a log someone sends you</h2>
+        <p>Paste an exported audit log into the app's <em>Check an exported log</em> box with the seal you were given. Or check it anywhere with any SHA-256 tool: each entry's hash is SHA-256 of <code>seq|at|kind|detail|prev</code> (UTF-8), and <code>prev</code> is the hash of the entry before (64 zeros for the first). The README has a ten-line Python script that does it.</p>
+
+        <h2>The rules it works with</h2>
+        <ul>
+          <li><strong>India &mdash; FSSAI.</strong> The <strong>Food Safety and Standards Act, 2006</strong> and <strong>Schedule 4</strong> of the <strong>Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011</strong> (general hygienic and sanitary practices) expect controlled storage and records. The app keeps the temperature record; check the part of Schedule 4 for your licence category for exactly what must be logged.</li>
+          <li><strong>Philippines &mdash; FDA.</strong> The <strong>Food Safety Act of 2013 (Republic Act No. 10611)</strong> and the <strong>FDA Act of 2009 (Republic Act No. 9711)</strong>, under which food storage and distribution businesses hold a License to Operate. Your LTO number is printed on reports as you enter it.</li>
+          <li><strong>HACCP</strong> &mdash; the Codex Alimentarius <strong>General Principles of Food Hygiene (CXC 1-1969)</strong>. The app covers monitoring (principle 4), corrective action (principle 5) and documentation (principle 7) for a cold-storage critical limit; the limit itself comes from your own hazard analysis.</li>
+          <li><strong>Temperature limits</strong> are yours to set. The starting values (0 to 4 &deg;C chilled, &minus;25 to &minus;18 &deg;C frozen, 0 to 5 &deg;C chilled reefer) are common practice, not a rule: <em>check current rules</em>, the product's storage condition and your buyer's spec.</li>
+        </ul>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer with Dart 3.12. Run it on an Android phone, or build the web app (PWA) and host the folder anywhere:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/cold-room-temp-log-excursion-alerts.git
+cd cold-room-temp-log-excursion-alerts
+
+flutter pub get
+flutter test                # excursions, gaps, audit chain, import, report
+flutter analyze
+
+flutter run                 # on a connected phone or emulator
+flutter build apk --release
+flutter build web --release --no-web-resources-cdn   # PWA in build/web</code></pre>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the device (the phone's app storage, or the browser's local storage for the PWA). No account, no server, no sync, no analytics; the app sends nothing anywhere. (The web build, like any Flutter web app, loads its fonts from Google Fonts; the Android app fetches nothing.) Share the reports and the audit log CSV &mdash; that is your record and your backup.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat"><h3>Alert on entry</h3><p>Out of range is shown before you save, and saving asks for the corrective action.</p></div>
+        <div class="feat"><h3>Overdue readings</h3><p>Each chamber's next reading is due on its own interval; silence is flagged.</p></div>
+        <div class="feat"><h3>Honest durations</h3><p>Proven and worst-case duration for every excursion, so 4-hourly logs cannot hide one.</p></div>
+        <div class="feat"><h3>Data-logger import</h3><p>Paste a logger's CSV: ISO or slash dates, AM/PM, &deg;F, semicolons and decimal commas.</p></div>
+        <div class="feat"><h3>Back-fill shows</h3><p>Each hand reading keeps when it was typed in; late entries are named in the report.</p></div>
+        <div class="feat"><h3>Sealed record</h3><p>A SHA-256 hash chain over every change, with a seal to send and a checker for received logs.</p></div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It does not pair with Bluetooth sensors itself: it imports the CSV that a logger's own app exports. It sends no SMS or push notification &mdash; the alert is on screen, when the app is open. Tamper-evident is not tamper-proof: someone with the device can rebuild a whole log, which is why the seal must leave the device each day. It does not compute mean kinetic temperature, judge product safety after an excursion, or know any product's legal storage temperature. No cloud sync or backup, no PDF (share the report to a printer app). English only.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
