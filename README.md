@@ -141,10 +141,14 @@ Code layout: `lib/domain` is all the logic in pure Dart (no Flutter import, chec
   judge whether product is still safe after an excursion — that is the corrective action's job.
 - Holds no legal temperature limits for any product; every limit is entered by you.
 - Licence / LTO numbers are printed as declared, never verified.
-- **Network:** the app itself makes no network calls and sends no data anywhere. The *web* build,
-  like any Flutter web app, loads its text fonts (Roboto, and a Noto symbols font) from Google
-  Fonts (`fonts.gstatic.com`) on first use; build with `--no-web-resources-cdn` so CanvasKit is
-  served from your own host. The Android app fetches nothing.
+- **Network:** the app itself makes no network calls and sends no data anywhere. Roboto is
+  bundled in `assets/fonts/`, so the *web* build no longer fetches it from Google Fonts on load;
+  build with `--no-web-resources-cdn` and CanvasKit is served from your own host too, which
+  leaves `build/web` self-contained. One case remains: a character the bundled Roboto has no
+  glyph for — a non-Latin script, an emoji — typed into a chamber name or a note makes
+  Flutter's web engine ask `fonts.gstatic.com` for a matching Noto font, and shows as an empty
+  box when there is no network. None of the app's own text needs one, and
+  `test/web_fonts_test.dart` fails the build if that changes. The Android app fetches nothing.
 - No cloud sync, multi-user access or backup; no PDF (share the text report to a printer app).
   English only.
 - Imported CSV: dates like `08/12/2026` need the day-first / month-first choice; rows with a
@@ -152,4 +156,5 @@ Code layout: `lib/domain` is all the logic in pure Dart (no Flutter import, chec
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The bundled Roboto font is Apache-2.0 — see
+[`assets/fonts/LICENSE-Roboto.txt`](assets/fonts/LICENSE-Roboto.txt).

@@ -21,3 +21,20 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  # Roboto is bundled, not fetched. A Flutter web build with no Roboto family in
+  # its font manifest downloads one from fonts.gstatic.com on load, which breaks
+  # the app in a cold room with no signal and sends a request this app promises
+  # never to make. Apache-2.0 copy ships beside it.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+
+  assets:
+    - assets/fonts/LICENSE-Roboto.txt
+

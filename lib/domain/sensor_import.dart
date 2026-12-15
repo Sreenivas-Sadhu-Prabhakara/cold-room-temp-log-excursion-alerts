@@ -38,7 +38,7 @@ final _time = RegExp(
   r'^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*([AaPp][Mm])?$',
 );
 
-/// "hh:mm[:ss] [AM|PM]" → (hour, minute), or null.
+/// "hh:mm[:ss] [AM|PM]" -> (hour, minute), or null.
 (int, int)? _parseTime(String s) {
   final m = _time.firstMatch(s.trim());
   if (m == null) return null;

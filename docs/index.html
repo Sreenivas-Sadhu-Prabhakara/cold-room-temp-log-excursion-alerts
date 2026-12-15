@@ -117,7 +117,7 @@ flutter build apk --release
 flutter build web --release --no-web-resources-cdn   # PWA in build/web</code></pre>
 
         <h2>What it stores</h2>
-        <p>One JSON document on the device (the phone's app storage, or the browser's local storage for the PWA). No account, no server, no sync, no analytics; the app sends nothing anywhere. (The web build, like any Flutter web app, loads its fonts from Google Fonts; the Android app fetches nothing.) Share the reports and the audit log CSV &mdash; that is your record and your backup.</p>
+        <p>One JSON document on the device (the phone's app storage, or the browser's local storage for the PWA). No account, no server, no sync, no analytics; the app sends nothing anywhere. (Its font is bundled, so the web build fetches nothing from Google Fonts on load either; a character that font has no glyph for &mdash; a non-Latin script, an emoji &mdash; is the one thing it will still ask them for, and shows as an empty box when there is no network. The Android app fetches nothing.) Share the reports and the audit log CSV &mdash; that is your record and your backup.</p>
       </div>
 
       <h2>Features</h2>
